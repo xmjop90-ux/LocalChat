@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پیام‌رسان کلاسیک</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- کانتینر اصلی اپلیکیشن -->
+    <div class="app-container">
+
+        <!-- صفحه ورود -->
+        <div id="auth-view">
+            <form id="login-form">
+                <h1>چت لوکال</h1>
+                <p>برای شروع، یک نام کاربری برای خود انتخاب کنید.</p>
+                <input type="text" id="username-input" placeholder="مثلا: علی" required>
+                <button type="submit">ورود</button>
+            </form>
+        </div>
+
+        <!-- صفحه چت -->
+        <div id="chat-view" class="hidden">
+            <div class="chat-header">
+                <div class="header-info">
+                    <h3>چت روم</h3>
+                    <span id="user-status">در جستجوی کاربر دیگر...</span>
+                </div>
+                <button id="qr-code-btn" title="نمایش QR Code"><i class="fa-solid fa-qrcode"></i></button>
+            </div>
+            <ul id="messages"></ul>
+            <form id="chat-form">
+                <input id="input" autocomplete="off" placeholder="پیام شما..." />
+                <button type="submit" id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- پاپ-آپ نمایش QR Code -->
+    <div id="qr-modal" class="hidden">
+        <div class="qr-modal-content">
+            <h3>اتصال با دستگاه دیگر</h3>
+            <div id="qrcode"></div>
+            <p id="qr-url"></p>
+            <button id="close-modal-btn">بستن</button>
+        </div>
+    </div>
+
+    <!-- کتابخانه‌ها -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
